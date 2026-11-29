@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>ShobdoJoy (শব্দজয়) — Offline English Vocabulary Mastery for Bangladesh</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S64Z1C85SY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-S64Z1C85SY');
+  </script>
   <meta name="description" content="Master 528 curated English words with exact Bangla nuance, Synonym Situation Studio, 5,280 quizzes, and Spaced Repetition — 100% offline Android app by Jobaverse.">
   <link rel="icon" type="image/png" href="assets/app-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -819,11 +829,26 @@
       apkUrl: "./ShobdoJoy-v1.3.0-release.apk",
       launchPrice: "৳99",
       regularPrice: "৳199",
-      whatsappNumber: "8801521550820"
+      whatsappNumber: "8801521550820",
+      gaMeasurementId: "G-S64Z1C85SY"
     };
+
+    function trackEvent(name, params) {
+      if (typeof gtag === "function") {
+        gtag("event", name, params);
+      }
+    }
 
     document.querySelectorAll(".js-apk-link").forEach(el => {
       el.setAttribute("href", SITE_CONFIG.apkUrl);
+      el.addEventListener("click", () => {
+        trackEvent("download_apk", {
+          event_category: "conversion",
+          event_label: `ShobdoJoy v${SITE_CONFIG.version}`,
+          apk_version: SITE_CONFIG.version,
+          file_name: `ShobdoJoy-v${SITE_CONFIG.version}-release.apk`
+        });
+      });
     });
     document.querySelectorAll(".js-launch-price").forEach(el => {
       el.textContent = SITE_CONFIG.launchPrice;
@@ -842,6 +867,14 @@
       el.setAttribute("href", `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${buyMsg}`);
       el.setAttribute("target", "_blank");
       el.setAttribute("rel", "noopener noreferrer");
+      el.addEventListener("click", () => {
+        trackEvent("click_whatsapp_buy", {
+          event_category: "ecommerce",
+          event_label: "Lifetime Pro bKash Intent",
+          value: 99,
+          currency: "BDT"
+        });
+      });
     });
 
     const supportMsg = encodeURIComponent(
@@ -851,6 +884,12 @@
       el.setAttribute("href", `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${supportMsg}`);
       el.setAttribute("target", "_blank");
       el.setAttribute("rel", "noopener noreferrer");
+      el.addEventListener("click", () => {
+        trackEvent("click_whatsapp_support", {
+          event_category: "support",
+          event_label: "Support Query"
+        });
+      });
     });
   </script>
 </body>
